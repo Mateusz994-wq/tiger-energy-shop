@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Sklep - Tiger Energy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #0077ff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    .product-detail {
+      display: none;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .product-detail img {
+      width: 80%;
+      max-width: 500px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    .order-box {
+      margin-top: 15px;
+      padding: 15px;
+      border: 2px solid #0077ff;
+      border-radius: 10px;
+      background: #eef6ff;
+      display: none;
+    }
+    .back-btn {
+      margin-top: 20px;
+      background: #444;
+    }
+    .back-btn:hover {
+      background: #222;
+    }
+    @media (max-width: 768px) {
+      .card img {
+        height: 180px;
+      }
+      .product-detail img {
+        width: 90%;
+      }
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      .card img {
+        height: 150px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Mini Sklep - Tiger Energy</h1>
+
+<div class="grid" id="product-list">
+  <div class="card">
+    <img src="https://i.imgur.com/ZxgWdaf.jpg" alt="Tiger Arbuz">
+    <h2>Tiger Arbuz 500ml</h2>
+    <button onclick="showDetail('Tiger Arbuz 500ml', 'https://i.imgur.com/ZxgWdaf.jpg', 5.00, 'Orzeźwiający Tiger o smaku arbuza. Zawiera 14mg kofeiny na 100ml, czyli 70mg w całej puszce. Idealny na lato!')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/2xJvifW.jpg" alt="Tiger Kaktus">
+    <h2>Tiger Kaktus 500ml</h2>
+    <button onclick="showDetail('Tiger Kaktus 500ml', 'https://i.imgur.com/2xJvifW.jpg', 5.00, 'Egzotyczny Tiger o smaku kaktusa. Orzeźwia i pobudza – 14mg kofeiny na 100ml, czyli 70mg w puszce.')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/UqKt5Hb.jpg" alt="Tiger Jagoda">
+    <h2>Tiger Jagoda 500ml</h2>
+    <button onclick="showDetail('Tiger Jagoda 500ml', 'https://i.imgur.com/UqKt5Hb.jpg', 5.00, 'Słodki, owocowy Tiger o smaku jagody. Orzeźwia i dodaje energii – 14mg kofeiny na 100ml, czyli 70mg w puszce.')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/En6FIfC.jpg" alt="Tiger Mango">
+    <h2>Tiger Mango 500ml</h2>
+    <button onclick="showDetail('Tiger Mango 500ml', 'https://i.imgur.com/En6FIfC.jpg', 5.00, 'Egzotyczny Tiger o smaku mango. Pełen energii i orzeźwienia – 14mg kofeiny na 100ml, czyli 70mg w puszce.')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/kKIsbMM.jpg" alt="Tiger Guma">
+    <h2>Tiger Guma 500ml</h2>
+    <button onclick="showDetail('Tiger Guma 500ml', 'https://i.imgur.com/kKIsbMM.jpg', 5.00, 'Nietypowy Tiger o smaku gumy balonowej. Orzeźwiający i energetyczny – 14mg kofeiny na 100ml, czyli 70mg w puszce.')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/8M9EYXS.jpg" alt="Tiger Classic">
+    <h2>Tiger Classic 250ml</h2>
+    <button onclick="showDetail('Tiger Classic 250ml', 'https://i.imgur.com/8M9EYXS.jpg', 3.50, 'Klasyczny smak Tigera. Zawiera 32mg kofeiny na 100ml, czyli 80mg w całej puszce. Pełen mocy!')">Kup</button>
+  </div>
+  <div class="card">
+    <img src="https://i.imgur.com/n8u53ok.jpg" alt="Tiger Zero">
+    <h2>Tiger Zero 250ml</h2>
+    <button onclick="showDetail('Tiger Zero 250ml', 'https://i.imgur.com/n8u53ok.jpg', 3.50, 'Tiger bez cukru i bez kofeiny. Idealny wybór, gdy chcesz orzeźwienia bez pobudzenia.')">Kup</button>
+  </div>
+</div>
+
+<div class="product-detail" id="product-detail">
+  <h2 id="detail-name"></h2>
+  <img id="detail-img" src="" alt="">
+  <p id="detail-desc"></p>
+  <p>Cena za sztukę: <span id="detail-price"></span> zł</p>
+  <label>Ilość: 
+    <input type="number" id="quantity" min="1" max="20" value="1" onchange="updateTotal()">
+  </label>
+  <p>Łączna cena: <span id="total-price"></span> zł</p>
+  <button onclick="showOrderBox()">Zamów</button>
+  <button class="back-btn" onclick="goBack()">Powrót do sklepu</button>
+
+  <div class="order-box" id="order-box">
+    <h3>Zamów tutaj:</h3>
+    <p>nr: <strong>530 001 991</strong></p>
+    <p id="order-summary"></p>
+  </div>
+</div>
+
+<script>
+let currentProduct = {};
+
+function showDetail(name, img, price, desc) {
+  document.getElementById("product-list").style.display = "none";
+  document.getElementById("product-detail").style.display = "block";
+
+  currentProduct = { name, img, price, desc };
+
+  document.getElementById("detail-name").textContent = name;
+  document.getElementById("detail-img").src = img;
+  document.getElementById("detail-desc").textContent = desc;
+  document.getElementById("detail-price").textContent = price.toFixed(2);
+
+  document.getElementById("quantity").value = 1;
+  updateTotal();
+  document.getElementById("order-box").style.display = "none";
+}
+
+function updateTotal() {
+  const qty = parseInt(document.getElementById("quantity").value) || 1;
+  const total = currentProduct.price * qty;
+  document.getElementById("total-price").textContent = total.toFixed(2);
+}
+
+function showOrderBox() {
+  const qty = parseInt(document.getElementById("quantity").value) || 1;
+  const total = (currentProduct.price * qty).toFixed(2);
+  document.getElementById("order-summary").textContent =
+    `Produkt: ${currentProduct.name} | Ilość: ${qty} | Łącznie: ${total} zł`;
+  document.getElementById("order-box").style.display = "block";
+}
+
+function goBack() {
+  document.getElementById("product-detail").style.display = "none";
+  document.getElementById("product-list").style.display = "grid";
+}
+</script>
+
+</body>
+</html>
